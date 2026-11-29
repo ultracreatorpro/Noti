@@ -648,3 +648,1354 @@
       color: var(--text-muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border-subtle);
+      margin-top: 48px;
+    }
+
+    /* BARRA FLOTANTE MÓVIL */
+    .mobile-sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(9, 13, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(37, 211, 102, 0.3);
+      padding: 12px 16px;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+    }
+
+    .mobile-sticky-cta a {
+      width: 100%;
+      max-width: 480px;
+      background: var(--wa-green);
+      color: #051b0e;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px var(--wa-glow);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-cta {
+        display: none;
+      }
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#051b0e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </div>
+        <span>Stickers<span class="highlight">ConSonidos</span></span>
+      </a>
+      <a href="#" class="nav-cta wa-link" target="_blank" rel="noopener noreferrer">
+        Ir al Canal
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO PRINCIPAL -->
+    <section class="hero">
+      <div class="pill-viral">
+        <span class="pulse-dot"></span>
+        Tendencia 2026 • Actualizado hoy
+      </div>
+      <h1>Los Mejores <span class="gradient-text">Stickers con Sonido</span> para WhatsApp</h1>
+      <p>Explora el catálogo más viral de memes, reacciones y frases con audio. Toca en cualquier sticker para escucharlo y guardarlo gratis desde nuestro Canal oficial de WhatsApp.</p>
+
+      <!-- BUSCADOR EN VIVO -->
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar sticker con sonido (ej: risa, gato, flork, meme)..." aria-label="Buscar stickers con sonido">
+      </div>
+
+      <!-- FILTROS DE CATEGORÍA -->
+      <div class="categories" id="categoryFilters" role="tablist">
+        <button class="cat-btn active" data-cat="todos">🔥 Todos</button>
+        <button class="cat-btn" data-cat="memes">😂 Memes</button>
+        <button class="cat-btn" data-cat="flork">🤍 Flork</button>
+        <button class="cat-btn" data-cat="reacciones">😱 Reacciones</button>
+        <button class="cat-btn" data-cat="gatos">🐱 Gatos</button>
+        <button class="cat-btn" data-cat="frases">🗣️ Frases</button>
+        <button class="cat-btn" data-cat="musica">🎵 Música</button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section aria-labelledby="catalog-heading">
+      <div class="catalog-header">
+        <h2 id="catalog-heading">Catálogo de Stickers con Audio</h2>
+        <span class="sticker-count" id="stickerCount">Mostrando 12 virales</span>
+      </div>
+
+      <div class="sticker-grid" id="stickerGrid">
+        <!-- Se renderiza dinámicamente con JS para facilitar la gestión -->
+      </div>
+    </section>
+
+    <!-- BANNER DE LLAMADA A LA ACCIÓN -->
+    <section class="cta-banner">
+      <h2>¿Quieres todos los stickers con sonido nuevos cada día?</h2>
+      <p>Subimos los audios virales de TikTok y los mejores memes convertidos en stickers directamente a nuestro Canal de WhatsApp. Solo entra, escucha y reenvía.</p>
+      <a href="#" class="btn-big-wa wa-link" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 2C6.504 2 2.01 6.494 2.01 12.021c0 1.766.461 3.49 1.337 5.008L2 22l5.105-1.338a9.97 9.97 0 0 0 4.926 1.298h.004c5.526 0 10.02-4.494 10.02-10.021C22.055 6.494 17.557 2 12.031 2zm5.839 14.234c-.246.693-1.431 1.326-1.976 1.408-.503.076-1.158.108-1.869-.118-.434-.138-.993-.322-1.703-.629-2.992-1.292-4.946-4.316-5.095-4.515-.149-.199-1.216-1.618-1.216-3.087 0-1.469.77-2.192 1.043-2.49.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.596.845 2.063.919 2.212.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.773 1.275 1.66 2.065 1.142 1.018 2.104 1.334 2.402 1.483.298.149.472.124.646-.075.174-.199.746-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.74.82 2.038.969.298.149.497.224.571.348.075.125.075.721-.171 1.414z"/>
+        </svg>
+        Unirme al Canal de WhatsApp
+      </a>
+    </section>
+
+    <!-- CONTENIDO SEO ESTRATÉGICO -->
+    <article class="seo-section">
+      <h2>¿Cómo funcionan los stickers con sonido en WhatsApp?</h2>
+      <p>Los <strong>stickers con sonido</strong> son la función más viral de WhatsApp: combinan una pegatina estática o animada con un fragmento de audio de hasta 10 segundos. A diferencia de una nota de voz normal, el sonido va integrado en el sticker y se reproduce solo cuando tocas el ícono de volumen en el chat.</p>
+
+      <h3>Cómo descargar y enviar stickers con audio en tus grupos</h3>
+      <ol>
+        <li>Elige el sticker que te guste en nuestro catálogo de <strong>stickersconsonidos.com</strong> y toca el botón verde <strong>"Escuchar en WhatsApp"</strong>.</li>
+        <li>Se abrirá nuestro Canal oficial de WhatsApp donde publicamos los stickers con su audio original funcionando.</li>
+        <li>Toca el sticker para escuchar el sonido, mantenlo presionado para <strong>guardarlo en Favoritos</strong> o pulsa la flecha de <strong>Reenviar</strong> para mandarlo a tus amigos.</li>
+      </ol>
+
+      <h3>Preguntas Frecuentes (FAQ)</h3>
+      <div class="faq-list">
+        <details>
+          <summary>¿Los stickers con sonido funcionan en Android y iPhone?</summary>
+          <p>Sí, son compatibles con ambos sistemas operativos. Solo necesitas tener actualizada la aplicación de WhatsApp a su versión más reciente desde Google Play Store o App Store.</p>
+        </details>
+        <details>
+          <summary>¿Por qué un sticker no tiene sonido si lo bajo en un pack?</summary>
+          <p>Las aplicaciones tradicionales de packs (.webp) suelen eliminar la pista de audio. Por eso, la forma más rápida y segura de obtenerlos con sonido real es reenviarlos o guardarlos directamente desde un Canal de WhatsApp.</p>
+        </details>
+        <details>
+          <summary>¿Es gratis unirse al canal de stickers con sonido?</summary>
+          <p>Totalmente gratis. No necesitas instalar apps externas ni registrarte; solo sigues el canal y recibes los stickers virales del día.</p>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 <strong>stickersconsonidos.com</strong> — Catálogo independiente de stickers con audio para WhatsApp.</p>
+      <p style="margin-top:6px; opacity:0.7;">Este sitio no está afiliado, patrocinado ni asociado oficialmente con WhatsApp LLC ni Meta.</p>
+    </div>
+  </footer>
+
+  <!-- BARRA FLOTANTE FIJA PARA MÓVILES -->
+  <div class="mobile-sticky-cta">
+    <a href="#" class="wa-link" target="_blank" rel="noopener noreferrer">
+      🔊 Ver todos los Stickers en WhatsApp
+    </a>
+  </div>
+
+  <!-- CONFIGURACIÓN Y CATÁLOGO EN JAVASCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. PEGA AQUÍ EL ENLACE DE TU CANAL DE WHATSAPP (se actualiza en toda la web)
+    // =========================================================================
+    const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/TU_ENLACE_AQUI";
+
+    // =========================================================================
+    // 2. CATÁLOGO DE STICKERS (Cambia 'img' por la ruta de tus imágenes en GitHub,
+    //    por ejemplo: "img/gato-risa.webp". Si lo dejas vacío "", muestra el emoji)
+    // =========================================================================
+    const stickersData = [
+      {
+        title: "Risa contagiosa viral de TikTok",
+        category: "memes",
+        duration: "0:05",
+        img: "",
+        emoji: "😂"
+      },
+      {
+        title: "Flork gritando ¡Qué bendición!",
+        category: "flork",
+        duration: "0:04",
+        img: "",
+        emoji: "🙏"
+      },
+      {
+        title: "Gato diciendo 'Huh?' con audio original",
+        category: "gatos",
+        duration: "0:03",
+        img: "",
+        emoji: "🐱"
+      },
+      {
+        title: "Aplausos sarcásticos en el grupo",
+        category: "reacciones",
+        duration: "0:06",
+        img: "",
+        emoji: "👏"
+      },
+      {
+        title: "Flork enojado tirando la mesa",
+        category: "flork",
+        duration: "0:05",
+        img: "",
+        emoji: "😤"
+      },
+      {
+        title: "Frase: 'Eso tilín' versión audio HD",
+        category: "frases",
+        duration: "0:04",
+        img: "",
+        emoji: "🗣️"
+      },
+      {
+        title: "Gato bailando con música electrónica",
+        category: "musica",
+        duration: "0:08",
+        img: "",
+        emoji: "🎧"
+      },
+      {
+        title: "Efecto de sonido: Grillos incómodos",
+        category: "reacciones",
+        duration: "0:05",
+        img: "",
+        emoji: "🦗"
+      },
+      {
+        title: "Meme: 'No puede ser' dramático",
+        category: "memes",
+        duration: "0:06",
+        img: "",
+        emoji: "😱"
+      },
+      {
+        title: "Flork enamorado con canción romántica",
+        category: "flork",
+        duration: "0:07",
+        img: "",
+        emoji: "🥰"
+      },
+      {
+        title: "Frase: 'Buenos días alegría' con audio",
+        category: "frases",
+        duration: "0:05",
+        img: "",
+        emoji: "☀️"
+      },
+      {
+        title: "Gato llorando con violín triste",
+        category: "gatos",
+        duration: "0:06",
+        img: "",
+        emoji: "😿"
+      }
+    ];
+
+    // Aplicar enlace del canal a todos los botones fijos
+    document.querySelectorAll('.wa-link').forEach(link => {
+      link.href = WHATSAPP_CHANNEL_URL;
+    });
+
+    const grid = document.getElementById('stickerGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.cat-btn');
+    const countLabel = document.getElementById('stickerCount');
+
+    let currentCategory = 'todos';
+    let currentSearch = '';
+
+    function renderStickers() {
+      const filtered = stickersData.filter(item => {
+        const matchesCat = currentCategory === 'todos' || item.category === currentCategory;
+        const matchesSearch = item.title.toLowerCase().includes(currentSearch) || item.category.toLowerCase().includes(currentSearch);
+        return matchesCat && matchesSearch;
+      });
+
+      countLabel.textContent = `Mostrando ${filtered.length} sticker${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results">
+            <p style="font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px;">No encontramos ese sticker aquí</p>
+            <p>Pero seguro ya está publicado en nuestro Canal oficial de WhatsApp 👇</p>
+            <a href="${WHATSAPP_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="nav-cta" style="margin-top:14px;">
+              Buscar en el Canal de WhatsApp
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="sticker-card">
+          <div class="sticker-media">
+            ${item.img
+              ? `<img src="${item.img}" alt="${item.title} - sticker con sonido para WhatsApp" loading="lazy">`
+              : `<div class="sticker-placeholder">${item.emoji}</div>`
+            }
+            <div class="audio-badge" aria-label="Duración ${item.duration}">
+              <div class="eq-bars"><span></span><span></span><span></span></div>
+              ${item.duration}
+            </div>
+            <span class="tag-cat">${item.category}</span>
+          </div>
+          <div class="sticker-info">
+            <h3 class="sticker-title">${item.title}</h3>
+            <a href="${WHATSAPP_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="btn-wa-card">
+              🔊 Escuchar en WhatsApp
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Eventos de categorías
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderStickers();
+      });
+    });
+
+    // Evento de búsqueda
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.trim().toLowerCase();
+      renderStickers();
+    });
+
+    // Carga inicial
+    renderStickers();
+  </script>
+</body>
+  </html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO PRINCIPAL -->
+  <title>Stickers con Sonido para WhatsApp (2026) | Catálogo Viral Gratis</title>
+  <meta name="description" content="Descarga y escucha los mejores stickers con sonido para WhatsApp. Memes, risas, frases y reacciones con audio gratis en nuestro canal oficial. Actualizado hoy.">
+  <meta name="keywords" content="stickers con sonido, stickers con audio whatsapp, descargar stickers con sonido, stickers que hablan whatsapp, memes con sonido whatsapp">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://stickersconsonidos.com/">
+
+  <!-- OPEN GRAPH (WhatsApp, Facebook, TikTok) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stickersconsonidos.com/">
+  <meta property="og:title" content="Stickers con Sonido para WhatsApp | Catálogo Viral">
+  <meta property="og:description" content="Encuentra los stickers con audio más virales del momento. Toca cualquier sticker para escucharlo y guardarlo desde nuestro Canal de WhatsApp.">
+  <meta property="og:image" content="https://stickersconsonidos.com/og-preview.jpg">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- TWITTER CARD -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stickers con Sonido para WhatsApp | Catálogo Viral">
+  <meta name="twitter:description" content="Memes, reacciones y frases con sonido para tus chats de WhatsApp.">
+
+  <!-- DATOS ESTRUCTURADOS SEO (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Stickers con Sonidos",
+    "url": "https://stickersconsonidos.com/",
+    "description": "Directorio y catálogo de los mejores stickers con sonido para WhatsApp en español."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo funcionan los stickers con sonido en WhatsApp?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Los stickers con sonido combinan una imagen o animación con un clip de audio corto de hasta 10 segundos. Al tocar el ícono de volumen sobre el sticker en WhatsApp, el sonido se reproduce directamente en el chat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo descargar y reenviar stickers con sonido gratis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Solo debes entrar a nuestro Canal oficial de WhatsApp desde cualquier botón del catálogo, mantener presionado el sticker que te guste para guardarlo en favoritos o reenviarlo directamente a tus grupos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué no me suena un sticker en WhatsApp?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Asegúrate de tener la última versión de WhatsApp actualizada en Google Play o App Store y verifica que el volumen multimedia de tu teléfono esté activado. Si aparece como no disponible, espera unos segundos mientras termina de cargar el audio."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- FUENTE MODERNA -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #090d12;
+      --bg-card: #121a24;
+      --bg-card-hover: #182330;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --wa-green: #25D366;
+      --wa-green-dark: #16a34a;
+      --wa-glow: rgba(37, 211, 102, 0.35);
+      --accent-cyan: #00e5ff;
+      --accent-purple: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 85px; /* Espacio para barra fija en móvil */
+    }
+
+    /* Fondo decorativo sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(37, 211, 102, 0.16) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 18, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--wa-green), #128C7E);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px var(--wa-glow);
+      flex-shrink: 0;
+    }
+
+    .brand span.highlight {
+      color: var(--wa-green);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa-green);
+      color: #051b0e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 16px var(--wa-glow);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.55);
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 46px 0 32px;
+    }
+
+    .pill-viral {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      color: var(--wa-green);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(90deg, #25D366, #00e5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+    }
+
+    /* BUSCADOR */
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 20px 15px 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--wa-green);
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.15);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* CATEGORÍAS */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 16px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .categories {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .cat-btn.active {
+      background: var(--wa-green);
+      color: #051b0e;
+      border-color: var(--wa-green);
+      font-weight: 700;
+      box-shadow: 0 4px 14px var(--wa-glow);
+    }
+
+    /* CATÁLOGO GRID */
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .catalog-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .sticker-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .sticker-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sticker-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+    }
+
+    /* TARJETA DE STICKER */
+    .sticker-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sticker-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(37, 211, 102, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    .sticker-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .sticker-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .sticker-card:hover .sticker-media img {
+      transform: scale(1.06);
+    }
+
+    /* Placeholder visual si aún no subes la imagen */
+    .sticker-placeholder {
+      font-size: 4rem;
+      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+    }
+
+    /* Badge de audio animado */
+    .audio-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(9, 13, 18, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--wa-green);
+      border-radius: 2px;
+      animation: eq 0.9s infinite ease-in-out alternate;
+    }
+
+    .eq-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+    @keyframes eq {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1); }
+    }
+
+    .tag-cat {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(9, 13, 18, 0.78);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .sticker-info {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticker-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-wa-card {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #04180c;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: filter 0.2s ease, transform 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-wa-card:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+
+    /* BANNER INTERMEDIO DE CONVERSIÓN */
+    .cta-banner {
+      margin: 48px 0;
+      padding: 34px 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.15) 0%, rgba(18, 26, 36, 0.95) 60%, rgba(0, 229, 255, 0.12) 100%);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 22px;
+    }
+
+    .btn-big-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--wa-green);
+      color: #051b0e;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 15px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 28px var(--wa-glow);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-big-wa:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SECCIÓN SEO / GUÍA Y FAQ */
+    .seo-section {
+      margin-top: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 32px 24px;
+    }
+
+    .seo-section h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--wa-green);
+    }
+
+    .seo-section h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: var(--text-main);
+    }
+
+    .seo-section p, .seo-section li {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .seo-section ol {
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+
+    /* ACORDEÓN FAQ */
+    .faq-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--wa-green);
+      font-weight: 800;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 36px 18px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 48px;
+    }
+
+    /* BARRA FLOTANTE MÓVIL */
+    .mobile-sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(9, 13, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(37, 211, 102, 0.3);
+      padding: 12px 16px;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+    }
+
+    .mobile-sticky-cta a {
+      width: 100%;
+      max-width: 480px;
+      background: var(--wa-green);
+      color: #051b0e;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px var(--wa-glow);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-cta {
+        display: none;
+      }
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#051b0e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </div>
+        <span>Stickers<span class="highlight">ConSonidos</span></span>
+      </a>
+      <a href="#" class="nav-cta wa-link" target="_blank" rel="noopener noreferrer">
+        Ir al Canal
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO PRINCIPAL -->
+    <section class="hero">
+      <div class="pill-viral">
+        <span class="pulse-dot"></span>
+        Tendencia 2026 • Actualizado hoy
+      </div>
+      <h1>Los Mejores <span class="gradient-text">Stickers con Sonido</span> para WhatsApp</h1>
+      <p>Explora el catálogo más viral de memes, reacciones y frases con audio. Toca en cualquier sticker para escucharlo y guardarlo gratis desde nuestro Canal oficial de WhatsApp.</p>
+
+      <!-- BUSCADOR EN VIVO -->
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar sticker con sonido (ej: risa, gato, flork, meme)..." aria-label="Buscar stickers con sonido">
+      </div>
+
+      <!-- FILTROS DE CATEGORÍA -->
+      <div class="categories" id="categoryFilters" role="tablist">
+        <button class="cat-btn active" data-cat="todos">🔥 Todos</button>
+        <button class="cat-btn" data-cat="memes">😂 Memes</button>
+        <button class="cat-btn" data-cat="flork">🤍 Flork</button>
+        <button class="cat-btn" data-cat="reacciones">😱 Reacciones</button>
+        <button class="cat-btn" data-cat="gatos">🐱 Gatos</button>
+        <button class="cat-btn" data-cat="frases">🗣️ Frases</button>
+        <button class="cat-btn" data-cat="musica">🎵 Música</button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section aria-labelledby="catalog-heading">
+      <div class="catalog-header">
+        <h2 id="catalog-heading">Catálogo de Stickers con Audio</h2>
+        <span class="sticker-count" id="stickerCount">Mostrando 12 virales</span>
+      </div>
+
+      <div class="sticker-grid" id="stickerGrid">
+        <!-- Se renderiza dinámicamente con JS para facilitar la gestión -->
+      </div>
+    </section>
+
+    <!-- BANNER DE LLAMADA A LA ACCIÓN -->
+    <section class="cta-banner">
+      <h2>¿Quieres todos los stickers con sonido nuevos cada día?</h2>
+      <p>Subimos los audios virales de TikTok y los mejores memes convertidos en stickers directamente a nuestro Canal de WhatsApp. Solo entra, escucha y reenvía.</p>
+      <a href="#" class="btn-big-wa wa-link" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 2C6.504 2 2.01 6.494 2.01 12.021c0 1.766.461 3.49 1.337 5.008L2 22l5.105-1.338a9.97 9.97 0 0 0 4.926 1.298h.004c5.526 0 10.02-4.494 10.02-10.021C22.055 6.494 17.557 2 12.031 2zm5.839 14.234c-.246.693-1.431 1.326-1.976 1.408-.503.076-1.158.108-1.869-.118-.434-.138-.993-.322-1.703-.629-2.992-1.292-4.946-4.316-5.095-4.515-.149-.199-1.216-1.618-1.216-3.087 0-1.469.77-2.192 1.043-2.49.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.596.845 2.063.919 2.212.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.773 1.275 1.66 2.065 1.142 1.018 2.104 1.334 2.402 1.483.298.149.472.124.646-.075.174-.199.746-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.74.82 2.038.969.298.149.497.224.571.348.075.125.075.721-.171 1.414z"/>
+        </svg>
+        Unirme al Canal de WhatsApp
+      </a>
+    </section>
+
+    <!-- CONTENIDO SEO ESTRATÉGICO -->
+    <article class="seo-section">
+      <h2>¿Cómo funcionan los stickers con sonido en WhatsApp?</h2>
+      <p>Los <strong>stickers con sonido</strong> son la función más viral de WhatsApp: combinan una pegatina estática o animada con un fragmento de audio de hasta 10 segundos. A diferencia de una nota de voz normal, el sonido va integrado en el sticker y se reproduce solo cuando tocas el ícono de volumen en el chat.</p>
+
+      <h3>Cómo descargar y enviar stickers con audio en tus grupos</h3>
+      <ol>
+        <li>Elige el sticker que te guste en nuestro catálogo de <strong>stickersconsonidos.com</strong> y toca el botón verde <strong>"Escuchar en WhatsApp"</strong>.</li>
+        <li>Se abrirá nuestro Canal oficial de WhatsApp donde publicamos los stickers con su audio original funcionando.</li>
+        <li>Toca el sticker para escuchar el sonido, mantenlo presionado para <strong>guardarlo en Favoritos</strong> o pulsa la flecha de <strong>Reenviar</strong> para mandarlo a tus amigos.</li>
+      </ol>
+
+      <h3>Preguntas Frecuentes (FAQ)</h3>
+      <div class="faq-list">
+        <details>
+          <summary>¿Los stickers con sonido funcionan en Android y iPhone?</summary>
+          <p>Sí, son compatibles con ambos sistemas operativos. Solo necesitas tener actualizada la aplicación de WhatsApp a su versión más reciente desde Google Play Store o App Store.</p>
+        </details>
+        <details>
+          <summary>¿Por qué un sticker no tiene sonido si lo bajo en un pack?</summary>
+          <p>Las aplicaciones tradicionales de packs (.webp) suelen eliminar la pista de audio. Por eso, la forma más rápida y segura de obtenerlos con sonido real es reenviarlos o guardarlos directamente desde un Canal de WhatsApp.</p>
+        </details>
+        <details>
+          <summary>¿Es gratis unirse al canal de stickers con sonido?</summary>
+          <p>Totalmente gratis. No necesitas instalar apps externas ni registrarte; solo sigues el canal y recibes los stickers virales del día.</p>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 <strong>stickersconsonidos.com</strong> — Catálogo independiente de stickers con audio para WhatsApp.</p>
+      <p style="margin-top:6px; opacity:0.7;">Este sitio no está afiliado, patrocinado ni asociado oficialmente con WhatsApp LLC ni Meta.</p>
+    </div>
+  </footer>
+
+  <!-- BARRA FLOTANTE FIJA PARA MÓVILES -->
+  <div class="mobile-sticky-cta">
+    <a href="#" class="wa-link" target="_blank" rel="noopener noreferrer">
+      🔊 Ver todos los Stickers en WhatsApp
+    </a>
+  </div>
+
+  <!-- CONFIGURACIÓN Y CATÁLOGO EN JAVASCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. PEGA AQUÍ EL ENLACE DE TU CANAL DE WHATSAPP (se actualiza en toda la web)
+    // =========================================================================
+    const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/TU_ENLACE_AQUI";
+
+    // =========================================================================
+    // 2. CATÁLOGO DE STICKERS (Cambia 'img' por la ruta de tus imágenes en GitHub,
+    //    por ejemplo: "img/gato-risa.webp". Si lo dejas vacío "", muestra el emoji)
+    // =========================================================================
+    const stickersData = [
+      {
+        title: "Risa contagiosa viral de TikTok",
+        category: "memes",
+        duration: "0:05",
+        img: "",
+        emoji: "😂"
+      },
+      {
+        title: "Flork gritando ¡Qué bendición!",
+        category: "flork",
+        duration: "0:04",
+        img: "",
+        emoji: "🙏"
+      },
+      {
+        title: "Gato diciendo 'Huh?' con audio original",
+        category: "gatos",
+        duration: "0:03",
+        img: "",
+        emoji: "🐱"
+      },
+      {
+        title: "Aplausos sarcásticos en el grupo",
+        category: "reacciones",
+        duration: "0:06",
+        img: "",
+        emoji: "👏"
+      },
+      {
+        title: "Flork enojado tirando la mesa",
+        category: "flork",
+        duration: "0:05",
+        img: "",
+        emoji: "😤"
+      },
+      {
+        title: "Frase: 'Eso tilín' versión audio HD",
+        category: "frases",
+        duration: "0:04",
+        img: "",
+        emoji: "🗣️"
+      },
+      {
+        title: "Gato bailando con música electrónica",
+        category: "musica",
+        duration: "0:08",
+        img: "",
+        emoji: "🎧"
+      },
+      {
+        title: "Efecto de sonido: Grillos incómodos",
+        category: "reacciones",
+        duration: "0:05",
+        img: "",
+        emoji: "🦗"
+      },
+      {
+        title: "Meme: 'No puede ser' dramático",
+        category: "memes",
+        duration: "0:06",
+        img: "",
+        emoji: "😱"
+      },
+      {
+        title: "Flork enamorado con canción romántica",
+        category: "flork",
+        duration: "0:07",
+        img: "",
+        emoji: "🥰"
+      },
+      {
+        title: "Frase: 'Buenos días alegría' con audio",
+        category: "frases",
+        duration: "0:05",
+        img: "",
+        emoji: "☀️"
+      },
+      {
+        title: "Gato llorando con violín triste",
+        category: "gatos",
+        duration: "0:06",
+        img: "",
+        emoji: "😿"
+      }
+    ];
+
+    // Aplicar enlace del canal a todos los botones fijos
+    document.querySelectorAll('.wa-link').forEach(link => {
+      link.href = WHATSAPP_CHANNEL_URL;
+    });
+
+    const grid = document.getElementById('stickerGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.cat-btn');
+    const countLabel = document.getElementById('stickerCount');
+
+    let currentCategory = 'todos';
+    let currentSearch = '';
+
+    function renderStickers() {
+      const filtered = stickersData.filter(item => {
+        const matchesCat = currentCategory === 'todos' || item.category === currentCategory;
+        const matchesSearch = item.title.toLowerCase().includes(currentSearch) || item.category.toLowerCase().includes(currentSearch);
+        return matchesCat && matchesSearch;
+      });
+
+      countLabel.textContent = `Mostrando ${filtered.length} sticker${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results">
+            <p style="font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px;">No encontramos ese sticker aquí</p>
+            <p>Pero seguro ya está publicado en nuestro Canal oficial de WhatsApp 👇</p>
+            <a href="${WHATSAPP_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="nav-cta" style="margin-top:14px;">
+              Buscar en el Canal de WhatsApp
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="sticker-card">
+          <div class="sticker-media">
+            ${item.img
+              ? `<img src="${item.img}" alt="${item.title} - sticker con sonido para WhatsApp" loading="lazy">`
+              : `<div class="sticker-placeholder">${item.emoji}</div>`
+            }
+            <div class="audio-badge" aria-label="Duración ${item.duration}">
+              <div class="eq-bars"><span></span><span></span><span></span></div>
+              ${item.duration}
+            </div>
+            <span class="tag-cat">${item.category}</span>
+          </div>
+          <div class="sticker-info">
+            <h3 class="sticker-title">${item.title}</h3>
+            <a href="${WHATSAPP_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="btn-wa-card">
+              🔊 Escuchar en WhatsApp
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Eventos de categorías
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderStickers();
+      });
+    });
+
+    // Evento de búsqueda
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.trim().toLowerCase();
+      renderStickers();
+    });
+
+    // Carga inicial
+    renderStickers();
+  </script>
+</body>
+  </html>
