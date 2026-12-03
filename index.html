@@ -777,20 +777,24 @@
           var box = document.getElementById('widget-box-320');
           box.style.display = 'flex';
 
-          window.atOptions = {
-            'key' : 'b9d6af41139b8400b30116e8c8b20e67',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
+          var frame = document.createElement('iframe');
+          frame.width = '320';
+          frame.height = '50';
+          frame.frameBorder = '0';
+          frame.scrolling = 'no';
+          frame.style.border = 'none';
+          frame.style.overflow = 'hidden';
+          box.appendChild(frame);
 
-          var sc = document.createElement('script');
-          sc.type = 'text/javascript';
-          sc.setAttribute('data-cfasync', 'false');
-          sc.src = 'https://bicea.org/22/b9d6af41139b8400b30116e8c8b20e67';
-
-          box.appendChild(sc);
+          var doc = frame.contentWindow.document;
+          doc.open();
+          doc.write(
+            '<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;">' +
+            '<script>atOptions={"key":"b9d6af41139b8400b30116e8c8b20e67","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+            '<script data-cfasync="false" src="https://bicea.org/22/b9d6af41139b8400b30116e8c8b20e67"><\/script>' +
+            '</body></html>'
+          );
+          doc.close();
         }
       })
       .catch(function() {});
