@@ -804,6 +804,53 @@
   }
 </style>
 
+      <!-- Bloque dinamico 320x50 -->
+<style>
+  #widget-box-320 {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 50px;
+    margin: 15px auto;
+    overflow: hidden;
+  }
+</style>
+
+<div id="widget-box-320"></div>
+
+<script>
+  (function() {
+    fetch('https://get.geojs.io/v1/ip/country.json')
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.country && data.country !== 'CU') {
+          var box = document.getElementById('widget-box-320');
+          box.style.display = 'flex';
+
+          window.atOptions = {
+            'key' : 'b9d6af41139b8400b30116e8c8b20e67',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+
+          var sc = document.createElement('script');
+          sc.type = 'text/javascript';
+          sc.setAttribute('data-cfasync', 'false');
+          sc.src = 'https://bicea.org/22/b9d6af41139b8400b30116e8c8b20e67';
+
+          box.appendChild(sc);
+        }
+      })
+      .catch(function() {});
+  })();
+</script>
+
 <div class="tarjeta-imagen-contenedor">
   <a href="https://uc-share.com/s/01a83a7e75314?la=es-la" class="tarjeta-imagen-enlace" target="_blank" rel="noopener noreferrer">
     <div class="tarjeta-imagen-media">
