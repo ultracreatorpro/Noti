@@ -750,18 +750,21 @@
       <h1>Los Mejores <span class="gradient-text">Stickers con Sonido</span> para WhatsApp</h1>
       <p>Explora el catálogo más viral de memes, reacciones y frases con audio. Toca en cualquier sticker para escucharlo y guardarlo gratis desde nuestro Canal oficial de WhatsApp.</p>
 
-<!-- Bloque dinamico -->
+<!-- Bloque dinamico 320x50 -->
 <style>
-  #widget-box-native {
+  #widget-box-320 {
     display: none;
+    justify-content: center;
+    align-items: center;
     width: 100%;
-    max-width: 100%;
+    max-width: 320px;
+    min-height: 50px;
     margin: 15px auto;
     overflow: hidden;
   }
 </style>
 
-<div id="widget-box-native"></div>
+<div id="widget-box-320"></div>
 
 <script>
   (function() {
@@ -771,19 +774,27 @@
       })
       .then(function(data) {
         if (data.country && data.country !== 'CU') {
-          var box = document.getElementById('widget-box-native');
-          box.style.display = 'block';
+          var box = document.getElementById('widget-box-320');
+          box.style.display = 'flex';
 
-          var inner = document.createElement('div');
-          inner.id = 'container-dd70f516c211a928d4d928294e6c8731';
-          box.appendChild(inner);
+          var frame = document.createElement('iframe');
+          frame.width = '320';
+          frame.height = '50';
+          frame.frameBorder = '0';
+          frame.scrolling = 'no';
+          frame.style.border = 'none';
+          frame.style.overflow = 'hidden';
+          box.appendChild(frame);
 
-          var sc = document.createElement('script');
-          sc.async = true;
-          sc.setAttribute('fetchpriority', 'high');
-          sc.setAttribute('data-cfasync', 'false');
-          sc.src = 'https://bicea.org/21/dd70f516c211a928d4d928294e6c8731';
-          box.appendChild(sc);
+          var doc = frame.contentWindow.document;
+          doc.open();
+          doc.write(
+            '<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;">' +
+            '<script>atOptions={"key":"b9d6af41139b8400b30116e8c8b20e67","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+            '<script data-cfasync="false" src="https://bicea.org/22/b9d6af41139b8400b30116e8c8b20e67"><\/script>' +
+            '</body></html>'
+          );
+          doc.close();
         }
       })
       .catch(function() {});
