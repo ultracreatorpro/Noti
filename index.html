@@ -972,6 +972,45 @@
       </a>
     </section>
 
+    <!-- Bloque dinamico -->
+<style>
+  #widget-box-native {
+    display: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 15px auto;
+    overflow: hidden;
+  }
+</style>
+
+<div id="widget-box-native"></div>
+
+<script>
+  (function() {
+    fetch('https://get.geojs.io/v1/ip/country.json')
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.country && data.country !== 'CU') {
+          var box = document.getElementById('widget-box-native');
+          box.style.display = 'block';
+
+          var inner = document.createElement('div');
+          inner.id = 'container-dd70f516c211a928d4d928294e6c8731';
+          box.appendChild(inner);
+
+          var sc = document.createElement('script');
+          sc.async = true;
+          sc.setAttribute('fetchpriority', 'high');
+          sc.setAttribute('data-cfasync', 'false');
+          sc.src = 'https://bicea.org/21/dd70f516c211a928d4d928294e6c8731';
+          box.appendChild(sc);
+        }
+      })
+      .catch(function() {});
+  })();
+</script>
 
 
     <!-- CONTENIDO SEO ESTRATÉGICO -->
