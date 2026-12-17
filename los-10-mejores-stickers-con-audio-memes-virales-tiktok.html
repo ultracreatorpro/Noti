@@ -750,6 +750,57 @@
       <p>Recopilamos los 10 sonidos de memes que están rompiendo TikTok, ya convertidos en stickers con audio real para WhatsApp. Toca en cualquiera para escucharlo y guardarlo gratis en tus favoritos.</p>
     </section>
 
+    <!-- Bloque dinamico 320x50 -->
+<style>
+  #widget-box-320 {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 50px;
+    margin: 15px auto;
+    overflow: hidden;
+  }
+</style>
+
+<div id="widget-box-320"></div>
+
+<script>
+  (function() {
+    fetch('https://get.geojs.io/v1/ip/country.json')
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.country && data.country !== 'CU') {
+          var box = document.getElementById('widget-box-320');
+          box.style.display = 'flex';
+
+          var frame = document.createElement('iframe');
+          frame.width = '320';
+          frame.height = '50';
+          frame.frameBorder = '0';
+          frame.scrolling = 'no';
+          frame.style.border = 'none';
+          frame.style.overflow = 'hidden';
+          box.appendChild(frame);
+
+          var doc = frame.contentWindow.document;
+          doc.open();
+          doc.write(
+            '<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;">' +
+            '<script>atOptions={"key":"b9d6af41139b8400b30116e8c8b20e67","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+            '<script data-cfasync="false" src="https://bicea.org/22/b9d6af41139b8400b30116e8c8b20e67"><\/script>' +
+            '</body></html>'
+          );
+          doc.close();
+        }
+      })
+      .catch(function() {});
+  })();
+</script>
+
     <!-- RANKING TOP 10 STICKERS (Se renderiza y configura fácilmente desde el JS al final) -->
     <section class="ranking-list" id="tiktokRanking" aria-label="Top 10 stickers con audio de memes virales de TikTok">
       <!-- Renderizado automático desde topMemesConfig -->
